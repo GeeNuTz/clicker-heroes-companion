@@ -168,8 +168,16 @@ function renderUnsafe(payload) {
   if (gnote && argaiv > 0) {
     gnote.textContent += ` · each gild is +${perGild}% (50% base + 2% per Argaiv level, Argaiv ${argaiv}); with no Argaiv it is +50%.`;
   }
-  $("gilds").innerHTML = gilded.length
-    ? gilded.map((h) => {
+  const gildSort = $("gild-sort")?.value || "gilds";
+  const gildComparators = {
+    gilds: (a, b) => (b.gilds - a.gilds) || (a.id - b.id),
+    level: (a, b) => (b.level - a.level) || (a.id - b.id),
+    dps: (a, b) => (b.dpsNum || 0) - (a.dpsNum || 0),
+    game: (a, b) => a.id - b.id,
+  };
+  const gildedSorted = gilded.slice().sort(gildComparators[gildSort] || gildComparators.gilds);
+  $("gilds").innerHTML = gildedSorted.length
+    ? gildedSorted.map((h) => {
         const gildedDps = gilded.reduce((acc, x) => acc + (x.dpsNum || 0), 0);
         const share = gildedDps > 0 ? ((h.dpsNum || 0) / gildedDps) * 100 : 0;
         return `<tr><td>${esc(h.name)}</td><td class="r">${h.gilds}</td>` +
@@ -363,6 +371,9 @@ document.getElementById("btn-close").addEventListener("click", () => {
   else window.close();
 });
 
+document.getElementById("gild-sort")?.addEventListener("change", () => {
+  if (window.__lastPayload) render(window.__lastPayload);
+});
 document.getElementById("hero-sort")?.addEventListener("change", () => {
   if (window.__lastPayload) render(window.__lastPayload);
 });
