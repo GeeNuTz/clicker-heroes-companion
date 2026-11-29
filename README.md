@@ -165,3 +165,26 @@ Ancient suggestions are a greedy marginal-value allocator: each level is
 priced by its exact soul cost and scored by the fractional improvement of the
 stat it feeds, with a documented relevance factor for partial stats (chests,
 primals, gilds). Weights live at the top of `src/advice.mjs`.
+
+## Credits & thanks
+
+This project stands on work by other people in the Clicker Heroes community. The full list with
+links lives in [`CREDITS.md`](CREDITS.md); the essentials:
+
+- **[dfederm/ClickerHeroesTracker](https://github.com/dfederm/ClickerHeroesTracker)** — the game
+  maths this app ports (hero DPS, monster HP, ancient bonuses, costs)
+- **McNiibot** ([zuils/McNiibot](https://github.com/zuils/McNiibot)) — the progression rules
+  (`!gilds`, `!revive`, `!2xdps`, `!kappa`, `!bp`)
+- **[graceoflives/fluffy-garbanzo](https://github.com/graceoflives/fluffy-garbanzo)** — closed-form
+  ancient targets
+- **[driej](https://github.com/driej)** — outsider allocation and monsters-per-zone formulas
+- **qubit64** and **dukC2** — mercenary quest and revive analysis
+- **Clicker Heroes** is © Playsaurus. This is an unofficial fan tool: no game assets are
+  redistributed, no memory is read, no input is injected.
+
+Thanks to everyone in r/ClickerHeroes and the Clicker Heroes Discord who measured, argued and
+published the numbers — a calculator is only as good as the people who checked the formulas.
+
+## License
+
+MIT — see [`LICENSE`](LICENSE).
